@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHOST AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#080711;color:white;
+font-family:Arial,sans-serif;
+display:flex;min-height:100vh;
+align-items:center;justify-content:center;
+}
+.app{width:95%;max-width:850px}
+header{text-align:center;padding:30px}
+.logo{font-size:55px;color:#a855f7;text-shadow:0 0 25px #9333ea}
+h1{font-size:38px;letter-spacing:5px;margin:10px}
+header p{color:#aaa}
+.chat{
+background:#151323;border:1px solid #6633aa;
+border-radius:18px;padding:20px;
+box-shadow:0 0 30px #5522aa33;
+}
+.messages{height:350px;overflow:auto}
+.message{padding:13px;margin:10px 0;border-radius:12px;max-width:85%;line-height:1.5}
+.bot{background:#29213d;color:#eee}
+.user{background:#7135c7;margin-left:auto}
+.input{display:flex;gap:10px;margin-top:15px}
+input{
+flex:1;min-width:0;padding:15px;border-radius:10px;
+border:1px solid #7544bb;background:#090814;color:white;
+}
+button{
+border:0;border-radius:10px;padding:14px 20px;
+background:linear-gradient(90deg,#7c3aed,#2563eb);
+color:white;font-weight:bold;cursor:pointer;
+}
+button:hover{filter:brightness(1.2)}
+footer{text-align:center;color:#777;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="logo">👻</div>
+<h1>GHOST AI</h1>
+<p>YOUR NEXT GENERATION AI ASSISTANT</p>
+</header>
+<div class="chat">
+<div class="messages" id="messages">
+<div class="message bot">👻 Merhaba! Ben GHOST AI. Nasıl yardımcı olabilirim?</div>
+</div>
+<div class="input">
+<input id="prompt" placeholder="GHOST'a bir şey sor..." />
+<button onclick="sendMessage()">GÖNDER</button>
+</div>
+</div>
+<footer>GHOST AI • GAMING EDITION</footer>
+</div>
+<script>
+function sendMessage(){
+const input=document.getElementById('prompt');
+const text=input.value.trim();
+if(!text)return;
+const box=document.getElementById('messages');
+box.innerHTML+=`<div class="message user"></div>`;
+box.lastElementChild.textContent=text;
+box.scrollTop=box.scrollHeight;
+input.value='';
+const reply=document.createElement('div');
+reply.className='message bot';
+reply.textContent='👻 Mesajını aldım! Gerçek yapay zekâ bağlantımı bir sonraki aşamada kuracağız.';
+box.appendChild(reply);
+box.scrollTop=box.scrollHeight;
+}
+document.getElementById('prompt').addEventListener('keydown',e=>{
+if(e.key==='Enter')sendMessage();
+});
+</script>
+</body>
+</html>
